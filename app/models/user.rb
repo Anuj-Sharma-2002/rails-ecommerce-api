@@ -15,6 +15,7 @@ class User < ApplicationRecord
   after_initialize :set_default_role, if: :new_record?
 
   validates :email, uniqueness: true
+  validates :email, presence: true
 
   private
   def set_default_role
